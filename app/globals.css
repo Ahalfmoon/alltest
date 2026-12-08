@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f0f11;
+  --color-ink-soft: #17171b;
+  --color-paper: #f8f8f8;
+  --color-muted: #a0a0a8;
+  --color-accent: #ec4899;
+  --color-teal: #5ed4ad;
+  --color-gold: #d4a846;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.card-surface {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.25rem;
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #2a0a1a;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-accent:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.option-card:hover {
+  border-color: var(--color-accent);
+  background: rgba(236, 72, 153, 0.08);
+  transform: translateY(-2px);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(236, 72, 153, 0.35);
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes slide-in {
+  0% { opacity: 0; transform: translateX(24px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in 0.25s ease both;
+}
+
+/* ---------- Decorative visuals ---------- */
+
+.mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.mesh::before,
+.mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+.mesh::before {
+  width: 30rem;
+  height: 30rem;
+  top: -10rem;
+  left: -8rem;
+  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+}
+.mesh::after {
+  width: 26rem;
+  height: 26rem;
+  bottom: -12rem;
+  right: -8rem;
+  background: radial-gradient(circle, #5ed4ad 0%, transparent 70%);
+}
+.mesh-purple::after {
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.art-area {
+  position: relative;
+  overflow: hidden;
+}
+.art-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.art-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.35), transparent 55%);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #f8f8f8 10%, #ec4899 45%, #d4a846 75%, #5ed4ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.card-lift {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  border-color: rgba(236, 72, 153, 0.6);
+  box-shadow: 0 24px 60px -20px rgba(236, 72, 153, 0.35);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+.shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+}
+.shine:hover::before {
+  animation: shimmer 0.9s ease;
+}
