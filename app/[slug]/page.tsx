@@ -35,14 +35,27 @@ export default async function QuizPage({ params }: Props) {
   const quiz = getQuiz(slug);
   if (!quiz) notFound();
 
+  const privacyFaq = {
+    question: "Is my result private?",
+    answer:
+      "Yes. This quiz runs entirely in your browser — your answers are never uploaded or stored on a server. Nothing is linked to your identity, there is no signup, and no tracking.",
+  };
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: quiz.faq.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
+    mainEntity: [
+      ...quiz.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+      {
+        "@type": "Question",
+        name: privacyFaq.question,
+        acceptedAnswer: { "@type": "Answer", text: privacyFaq.answer },
+      },
+    ],
   };
 
   return (
@@ -105,7 +118,7 @@ export default async function QuizPage({ params }: Props) {
       <section className="mt-16">
         <h2 className="text-2xl font-black">Frequently asked questions</h2>
         <div className="mt-5 space-y-3">
-          {quiz.faq.map((f) => (
+          {[...quiz.faq, privacyFaq].map((f) => (
             <details key={f.question} className="card-surface group p-5">
               <summary className="cursor-pointer list-none font-bold group-open:text-accent">
                 {f.question}
