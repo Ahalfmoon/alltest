@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   },
   description:
     "Free personality quizzes with instant, shareable results: introvert vs extrovert, attachment style, love style, leadership, animal personality and more. 12 questions, about 2 minutes.",
+  verification: {
+    google: "L0h3_gf_qahxwGo6iWOquLdXVw-BKRpIt0L72K_NYEA",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
